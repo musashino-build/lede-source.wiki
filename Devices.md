@@ -1,0 +1,43 @@
+# Devices (Router)
+このリポジトリ内で弄ってるルータなど。
+
+## Buffalo WHR-G300N
+dtsでmtdパーティションが定義されておらず、起動中にKernelPanicを起こす問題を修正。
+
+- ただしネットワーク周りが挙動不審で、WANとLANをブリッジするとループ（？）っぽい挙動を起こし、過負荷に陥って死ぬ
+- ブリッジせず純粋にルータとして使うだけなら、まあなんとか
+- Flashが4MBポッキリなので、USB関連無いとはいえぶっちゃけキツイ
+- シリアル立ててコンソール読んで、U-BootからsysupgradeファームをフラッシュすればOK
+
+## Buffalo WZR-900DHP
+torvalds/linux のdtsにて、LEDが定義されておらずLuCIから設定できない問題を修正。
+
+- SoC 1c1T 800MHz, Flash 128MB, RAM 256MBとそれなりのスペック
+- USB 3.0 Type-A搭載
+- 以前導入したときはCFE miniWebServerからの導入で問題なかったような気がするものの、最近試したらNG。CFEからnflash1.trx2をeraseしたうえでnflash1.trxにフラッシュするやり方に
+    - ただしちょくちょくI/O errorを出すようになる（普通に動く）
+
+## Nexx WT1520
+dtsにreset buttonが定義されておらず、ネットワークの設定をしくじるとシリアル無しでは詰む問題を修正。それと、LuCIのSwitch設定に表示されていた実際には存在しないポートを削除。
+
+- リセットボタン関連の情報は [もくのすけのスペース](https://mokunosuke.wordpress.com/2014/10/20/windows%e4%bd%bf%e3%81%84%e3%81%aeopenwrt%ef%bc%88%e3%83%93%e3%83%ab%e3%83%89%e7%b7%a8%ef%bc%89/) より（多謝）
+- WAN x1, LAN x1の2ポート構成
+- Flashが4MBなうえ、USB周りのパッケージも必要なのでWHR-G300N以上につらい
+- これもU-Bootからsysupgradeファームを投げつければOK
+
+## Nexx WT3020
+LuCIのSwitch設定で表示されていた、実際には存在しないポートを削除。
+
+- WT1520同様、WAN x1, LAN x1 計2ポート構成
+- Flashが8MBのため、WT1520よりも一気に楽になる
+- U-Bootからsysupgradeファーム投げつければOK
+
+## Planex VR500
+Flashの扱いに関する、srchack氏のパッチを導入。無しでは2回に1回くらい起動に失敗する。
+
+- 前から投げられてるのに一向にマージされないとかなんとか
+    - 最近動きがあったらしい（？）
+- SoC 2C4T 880MHz, Flash 64MB, RAM 256MB
+- USB 3.0 Type-A, 2.0 Type-A 各1ポート搭載
+- srchack氏のブログに紹介されている通り、純正ファームのWebUIからinitramfsファーム投入後、そこからsysupgradeファームで上書き
+- ハード的にはVR500-A1が同一っぽい？
