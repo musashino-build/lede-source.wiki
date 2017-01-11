@@ -16,6 +16,7 @@ torvalds/linux のdtsにて、LEDが定義されておらずLuCIから設定で�
 - USB 3.0 Type-A搭載
 - 以前導入したときはCFE miniWebServerからの導入で問題なかったような気がするものの、最近試したらNG。CFEからnflash1.trx2をeraseしたうえでnflash1.trxにフラッシュするやり方に
     - ただしちょくちょくI/O errorを出すようになる（普通に動く）
+- WZR-900DHP2とハード的には同一の模様
 
 ## Nexx WT1520
 dtsにreset buttonが定義されておらず、ネットワークの設定をしくじるとシリアル無しでは詰む問題を修正。それと、LuCIのSwitch設定に表示されていた実際には存在しないポートを削除。
