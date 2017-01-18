@@ -24,14 +24,14 @@ dtsにreset buttonが定義されておらず、ネットワークの設定を�
 - リセットボタン関連の情報は [もくのすけのスペース](https://mokunosuke.wordpress.com/2014/10/20/windows%e4%bd%bf%e3%81%84%e3%81%aeopenwrt%ef%bc%88%e3%83%93%e3%83%ab%e3%83%89%e7%b7%a8%ef%bc%89/) より（多謝）
 - WAN x1, LAN x1の2ポート構成
 - Flashが4MBなうえ、USB周りのパッケージも必要なのでWHR-G300N以上につらい
-- これもU-Bootからsysupgradeファームを投げつければOK
+- シリアルを読んでU-Bootからsysupgradeファームを投げつけるか、オリジナルファームで立ち上がっているtelnetを利用する（[参考](http://nullpoarchives.orz.hm/dn-84749_openwrt.html)）
 
 ## Nexx WT3020
 LuCIのSwitch設定で表示されていた、実際には存在しないポートを削除。
 
 - WT1520同様、WAN x1, LAN x1 計2ポート構成
 - Flashが8MBのため、WT1520よりも一気に楽になる
-- U-Bootからsysupgradeファーム投げつければOK
+- WT1520と同様に投入
 
 ## Planex VR500
 Flashの扱いに関する、srchack氏のパッチを導入。無しでは2回に1回くらい起動に失敗する。
