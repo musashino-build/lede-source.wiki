@@ -30,7 +30,7 @@
 
 - LEDE-Project自体の不具合報告については、私よりLEDE-Project (lede-project/source)のissueに投げたほうが確実です
 - dtsからLEDが抜け落ちてるとか軽微な問題であれば、時たま対処できることもあるといえばあります
-- LuCIの日本語訳に問題がある場合は、openwrt/luciに自身で修正PRを投げるか、もしくはmusashino205/luciのissueかTwitter ([@musashino_205](https://twitter.com/musashino_205))、またはMastodon ([musashino205@mstdn.maud.io](https://mstdn.maud.io/musashino205)) に投げてもらえれば、修正してopenwrt/luciにPR投げます。
+- LuCIの日本語訳に問題がある場合は、openwrt/luciに自身で修正PRを投げるか、もしくはmusashino205/luciのissueかTwitter ([@musashino_205](https://twitter.com/musashino_205))、またはMastodon ([musashino205@mstdn.maud.io](https://mstdn.maud.io/@musashino205)) に投げてもらえれば、修正してopenwrt/luciにPR投げます。
 
 ## Thanks
 - OpenWrt / LEDE-Projectの開発者, 参加者各位
