@@ -22,8 +22,11 @@ torvalds/linux のdtsにて、LEDが定義されておらずLuCIから設定で�
 - WZR-900DHP2とハード的には同一の模様
 
 ## Nexx WT1520
-~~dtsにreset buttonが定義されておらず、ネットワークの設定をしくじるとシリアル無しでは詰む問題を修正。~~それと、LuCIのSwitch設定に表示されていた実際には存在しないポートを削除。
+~~dtsにreset buttonが定義されておらず、ネットワークの設定をしくじるとシリアル無しでは詰む問題を修正。~~
+
 修正したコードがKernel 4.9辺りから動作せず、諦めて修正部分を削除
+
+LuCIのSwitch設定に表示されていた実際には存在しないポートを削除。
 
 - リセットボタン関連の情報は [もくのすけのスペース](https://mokunosuke.wordpress.com/2014/10/20/windows%e4%bd%bf%e3%81%84%e3%81%aeopenwrt%ef%bc%88%e3%83%93%e3%83%ab%e3%83%89%e7%b7%a8%ef%bc%89/) より（多謝）
 - WAN x1, LAN x1の2ポート構成
