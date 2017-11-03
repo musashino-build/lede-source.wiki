@@ -1,7 +1,7 @@
 # Devices (Router)
 このリポジトリ内で弄ってるルータなど。
 
-## Buffalo WHR-G300N
+## Buffalo WHR-G300N (master)
 ~~dtsでmtdパーティションが定義されておらず、起動中にKernelPanicを起こす問題を修正。~~
 -> 2017/08 末辺りにLEDE公式で修正された
 
@@ -12,7 +12,7 @@
 - Flashが4MBポッキリなので、USB関連無いとはいえぶっちゃけキツイ
 - シリアル立ててコンソール読んで、U-Bootのコマンドラインから`$run ut_fw`を実行。そうすると192.168.1.2にfirmware.binをTFTPで取りに行くので、sysupgradeファームを取らせればOK
 
-## Buffalo WZR-900DHP
+## Buffalo WZR-900DHP (master)
 torvalds/linux のdtsにて、LEDが定義されておらずLuCIから設定できない問題を修正。
 
 - SoC 1c1T 800MHz, Flash 128MB, RAM 256MBとそれなりのスペック
@@ -21,7 +21,7 @@ torvalds/linux のdtsにて、LEDが定義されておらずLuCIから設定で�
     - ちょくちょくI/O errorを出すようになった個体がある（普通に動くけどsysupgradeでコケたり）
 - WZR-900DHP2とハード的には同一の模様
 
-## Nexx WT1520
+## Nexx WT1520 (master)
 ~~dtsにreset buttonが定義されておらず、ネットワークの設定をしくじるとシリアル無しでは詰む問題を修正。~~
 
 修正したコードがKernel 4.9辺りから動作せず、諦めて修正部分を削除
@@ -33,14 +33,14 @@ LuCIのSwitch設定に表示されていた実際には存在しないポート�
 - Flashが4MBなうえ、USB周りのパッケージも必要なのでWHR-G300N以上につらい
 - シリアルを読んでU-Bootからsysupgradeファームを投げつけるか、オリジナルファームで立ち上がっているtelnetを利用する（[参考](http://nullpoarchives.orz.hm/dn-84749_openwrt.html)）
 
-## Nexx WT3020
+## Nexx WT3020 (master)
 LuCIのSwitch設定で表示されていた、実際には存在しないポートを削除。
 
 - WT1520同様、WAN x1, LAN x1 計2ポート構成
 - Flashが8MBのため、WT1520よりも一気に楽になる
 - WT1520と同様に投入
 
-## Planex VR500
+## Planex VR500 (master)
 Flashの扱いに関する、srchack氏のパッチを導入。無しでは再起動に失敗する。
 
 - 前から投げられてるのに一向にマージされないとかなんとか
