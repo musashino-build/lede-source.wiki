@@ -49,3 +49,16 @@ Flashの扱いに関する、srchack氏のパッチを導入。無しでは再�
 - USB 3.0 Type-A, 2.0 Type-A 各1ポート搭載
 - srchack氏のブログに紹介されている通り、純正ファームのWebUIからinitramfsファーム投入後、そこからsysupgradeファームで上書き
 - ハード的にはVR500-A1が同一っぽい？
+
+## IO-DATA WN-G300DGR (device/wn-g300dgr)
+2chのOpenWrtスレで話題が出ており、気になったため試しに機種サポートを追加してみたもの
+
+- WAN x1, LAN x3 計4ポート構成
+  - SoC は RT3052 だがスイッチチップ (RTL8366RB) を別途搭載し、全ポート 1Gbps 対応を実現
+- Flash 4MB, RAM 32MB
+- ***当該ルータを持っていないので検証不可、人柱向け***
+- 大半のコードは構成が似通っている Sitecom WL-351 からの流用
+- LED と button 類は個別に適切にしたほうが良いかと思い、一旦すべて削除
+- USB 関連のパッケージは導入済み
+  - dts かどこかで別途定義する必要があった気がする（WL-351 には USB ポートが無い）
+- 実機へのファーム投入については [ここ](http://royalwin.blog.so-net.ne.jp/2013-02-20) を参考
